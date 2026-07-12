@@ -1,15 +1,16 @@
+import { ApiProperty } from '@nestjs/swagger';
 import {
   IsNotEmpty,
-  IsOptional,
   IsString,
 } from 'class-validator';
 
 export class CreateCategoryDto {
+  @ApiProperty({example: 'Programming'})
   @IsString()
   @IsNotEmpty()
   name: string;
 
+  @ApiProperty({ example: 'Books related to software development'})
   @IsString()
-  @IsOptional()
-  description?: string;
+  description: string;
 }

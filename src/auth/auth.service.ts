@@ -13,16 +13,16 @@ export class AuthService {
         private jwtService:JwtService
     ){}
 
-    async Register(registerDto:RegisterDto){
-        const ExistingUser = await this.userService.findByEmail(registerDto.email)
-        if(ExistingUser){
+    async register(registerDto:RegisterDto){
+        const existingUser = await this.userService.findByEmail(registerDto.email)
+        if(existingUser){
             throw new ConflictException('Email already exists')
         }
 
         const hashPassword = await bcrypt.hash(registerDto.password,12)
         const user = await this.userService.create({...registerDto,password:hashPassword})
 
-        return {message: 'User created successfully', data:{
+        return {message: 'User created successfully', user:{
             id:user.id ,
             name:user.name,
             email:user.email ,
@@ -32,7 +32,7 @@ export class AuthService {
 
     }
 
-    async Login(loginDto:LoginDto){
+    async login(loginDto:LoginDto){
         const user = await this.userService.findByEmail(loginDto.email)
        if (!user) {
         throw new UnauthorizedException('Invalid email or password');
@@ -46,6 +46,7 @@ export class AuthService {
 
      const payload = {
         sub:user.id ,
+        email:user.email,
         role:user.role
      }
 

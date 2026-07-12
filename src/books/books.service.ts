@@ -36,17 +36,16 @@ export class BooksService {
         createBookDto.categoryId,
       );
 
-    const book = this.bookRepository.create({
-      title: createBookDto.title,
-      author: createBookDto.author,
-      isbn: createBookDto.isbn,
-      description: createBookDto.description,
-      publishedYear: createBookDto.publishedYear,
-      totalCopies: createBookDto.totalCopies,
-      availableCopies:
-        createBookDto.availableCopies,
-      category,
-    });
+   const book = this.bookRepository.create({
+    title: createBookDto.title,
+    author: createBookDto.author,
+    isbn: createBookDto.isbn,
+    description: createBookDto.description,
+    publishedYear: createBookDto.publishedYear,
+    totalCopies: createBookDto.totalCopies,
+    availableCopies: createBookDto.totalCopies,
+    category,
+});
 
     await this.bookRepository.save(book);
 
@@ -56,11 +55,18 @@ export class BooksService {
     };
   }
 
-  async findAll() {
+  async findAll(page:number ,limit:number) {
+    const skip = (page-1)*limit
+
     return this.bookRepository.find({
       relations: {
         category: true,
       },
+      skip:skip ,
+      take:limit ,
+      order:{
+        createdAt:'DESC'
+      }
     });
   }
 

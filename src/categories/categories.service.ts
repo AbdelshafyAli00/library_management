@@ -17,26 +17,17 @@ export class CategoriesService {
   ) {}
 
   async create(createCategoryDto: CreateCategoryDto) {
-    const existingCategory = await this.findByName(
-      createCategoryDto.name,
-    );
+    const existingCategory = await this.findByName(createCategoryDto.name);
 
     if (existingCategory) {
-      throw new ConflictException(
-        'Category already exists',
-      );
+      throw new ConflictException('Category already exists');
     }
 
-    const category = this.categoryRepository.create(
-      createCategoryDto,
-    );
+    const category = this.categoryRepository.create(createCategoryDto);
 
     await this.categoryRepository.save(category);
 
-    return {
-      message: 'Category created successfully',
-      data: category,
-    };
+    return { message: 'Category created successfully', data: category};
   }
 
   async findAll() {
@@ -49,9 +40,7 @@ export class CategoriesService {
     });
 
     if (!category) {
-      throw new NotFoundException(
-        'Category not found',
-      );
+      throw new NotFoundException('Category not found');
     }
 
     return category;

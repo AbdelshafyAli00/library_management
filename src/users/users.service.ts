@@ -38,11 +38,21 @@ export class UsersService {
      
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return this.userRepository.update(id,updateUserDto);
-  }
+ async update(id: number, updateUserDto: UpdateUserDto) {
+  const user = await this.findOne(id);
 
-  remove(id: number) {
-    return this.userRepository.delete(id);
-  }
+  Object.assign(user, updateUserDto);
+
+  await this.userRepository.save(user);
+
+  return { message: 'User updated successfully',data: user}
+}
+
+  async remove(id: number) {
+  const user = await this.findOne(id);
+
+  await this.userRepository.remove(user);
+
+  return {message: 'User deleted successfully'};
+}
 }

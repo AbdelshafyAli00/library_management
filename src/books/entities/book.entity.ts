@@ -49,4 +49,10 @@ export class Book {
     name: 'categoryId',
   })
   category: Category;
+
+  @CreateDateColumn()
+   createdAt:Date
+
+@UpdateDateColumn()
+ updatedAt:Date
 }
